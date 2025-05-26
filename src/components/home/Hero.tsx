@@ -2,15 +2,21 @@
 import { OWNER } from '@/types/owner';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function Hero() {
   const router = useRouter();
   return (
     <section id="home" className="relative min-h-[85vh]  flex items-center justify-center overflow-hidden lg:rounded-lg">
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: 'url(/images/hero.webp)' }}
+      {/* Optimized responsive background using Next.js Image */}
+      <Image
+        src="/images/hero.webp"
+        alt="Beautiful landscaped yard with lush greenery and stone pathway built by YardScapes"
+        fill
+        priority
+        quality={75}
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 100vw, 1920px"
+        className="absolute inset-0 object-cover object-center -z-10 select-none"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-white via-white/25 to-white dark:from-black dark:via-black/25 dark:to-black z-50" />
       
